@@ -40,7 +40,7 @@ You can read any code, and you can change bead records, `CLAUDE.md` and `AGENTS.
 
 ### The GitHub remote
 
-This session acts as the GitHub account in `GITHUB_ACCOUNT` in `.loop/project.md`. Run each `gh` command as that account, for example `GH_TOKEN=$(gh auth token --user <account>) gh pr view <number>`, and do not switch the active `gh` account. Do not push, open, comment on, merge or close pull requests, or change anything else on the remote, unless the person asks you to do that one task.
+This session acts as the GitHub account in `GITHUB_ACCOUNT` in `.loop/project.md`. Run each `gh` command as that account, for example `GH_TOKEN=$(gh auth token --user <account>) gh pr view <number>`, and do not switch the active `gh` account. Do not push, open, comment on, merge or close pull requests. Do not change anything else on the remote, unless the person asks you to do that one task.
 
 ### After a merge
 
