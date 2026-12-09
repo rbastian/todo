@@ -10,27 +10,11 @@ The loop must not change `Todo-CLI-Spec-v0.2.md`. Only `$HUMAN` changes the spec
 
 ## Roles
 
-```bash
-CODER=Ralph
-REVIEWER=Alice
-HUMAN=robert.bastian
-CODER_ENGINE=claude
-CODER_MODEL=
-REVIEWER_ENGINE=claude
-REVIEWER_MODEL=
-BEAD_PREFIX=todo
-```
-
 `$CODER` is the agent that implements beads. `$REVIEWER` is the agent that reviews them. Each name is the bead assignee that the agent's loop polls for. `$HUMAN` is the bd assignee for the human's queues: merge approval, acceptance and escalation. `BEAD_PREFIX` is the prefix of every bead ID in this project, and the watchers match bead IDs with it.
 
 `CODER_ENGINE` is the CLI that the coder's loop runs on: `claude` or `fw`. The coder needs Claude Code, because its prompt uses the `/simplify` skill, and `fw` is a launcher that runs Claude Code on a Fireworks model. `CODER_MODEL` is the coder's model for its engine. `REVIEWER_ENGINE` is the CLI that the reviewer's loop runs on: `claude`, `codex` or `fw`. `REVIEWER_MODEL` is the reviewer's model for its engine. An empty model gives the default of the engine: `claude-opus-5-5` for the coder on `claude`, `claude-sonnet-5-5` for the reviewer on `claude`, and the plan's default model on `codex`. `fw` has no default, so an agent on `fw` must have a model, for example `deepseek-flash-latest[1m]`.
 
 ## Ship mode
-
-```bash
-SHIP_MODE=pr
-GITHUB_ACCOUNT=rbastian
-```
 
 `SHIP_MODE` is `pr` or `local`. `pr` is the default. `$CODER` pushes each branch to `origin` and opens a pull request against `main`. `$REVIEWER` reviews the branch and comments on the pull request. `$HUMAN` approves and merges it. `$BASE` is `origin/main`.
 
@@ -48,12 +32,6 @@ This list is the only place that says what each role can do on the GitHub remote
 - No agent pushes to `main`, creates or deletes tags or releases, changes the repository settings, or closes a pull request that another author opened.
 
 ## Paths
-
-```bash
-PRIMARY=/Users/robert.bastian/github.com/todo
-CODER_WORKTREE=/Users/robert.bastian/github.com/todo-ralph
-REVIEWER_WORKTREE=/Users/robert.bastian/github.com/todo-alice
-```
 
 `PRIMARY` is the primary checkout, which belongs to `$HUMAN`. `CODER_WORKTREE` is the worktree of `$CODER`. `REVIEWER_WORKTREE` is the worktree of `$REVIEWER`.
 

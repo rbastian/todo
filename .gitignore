@@ -15,3 +15,7 @@ data/
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Installed loop harness; only project.md is shared
+.loop/*
+!.loop/project.md
